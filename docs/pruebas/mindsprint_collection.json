@@ -1,0 +1,621 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "MindSprint",
+  "collectionId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+  "dateExported": "2026-12-02T16:00:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "7f565a77-0950-4d37-8914-b3b7bb427baa",
+      "name": "Estado",
+      "containerId": "",
+      "created": "2026-12-02T16:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "Partidas",
+      "containerId": "",
+      "created": "2026-12-02T16:00:00.000Z",
+      "sortNum": 20000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "b2ecd1d3-565b-4487-81f5-bcabb79e0cf0",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "7f565a77-0950-4d37-8914-b3b7bb427baa",
+      "name": "Comprobar que el servidor está arrancado",
+      "url": "{{baseUrl}}/api/estado",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.ok",
+          "action": "equal",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "_id": "91a86824-b794-4e04-8741-ab1511de8d29",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "Listar partidas",
+      "url": "{{baseUrl}}/api/partidas",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json",
+          "action": "istype",
+          "value": "array"
+        }
+      ]
+    },
+    {
+      "_id": "99c6ea35-2a01-4201-9a5f-4ad1c9a57020",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "Listar partidas de un usuario",
+      "url": "{{baseUrl}}/api/partidas?usuario=3",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json",
+          "action": "istype",
+          "value": "array"
+        }
+      ]
+    },
+    {
+      "_id": "0d816756-93a3-4f62-b3a6-162e76840a8c",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Listar con usuario que no es un número",
+      "url": "{{baseUrl}}/api/partidas?usuario=abc",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "entero"
+        }
+      ]
+    },
+    {
+      "_id": "d89f29ba-1aac-422f-9723-710bb6f243b4",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "Obtener partida 1",
+      "url": "{{baseUrl}}/api/partidas/1",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.id_partida",
+          "action": "equal",
+          "value": "1"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.puntuacion",
+          "action": "equal",
+          "value": "1125"
+        }
+      ]
+    },
+    {
+      "_id": "40cd0129-2e20-4d80-8c9b-4b482cc3be9f",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Obtener partida que no existe",
+      "url": "{{baseUrl}}/api/partidas/999",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "no encontrada"
+        }
+      ]
+    },
+    {
+      "_id": "e13b7620-71b9-4bdb-a6ac-a33315c8db3c",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Obtener partida con id que no es un número",
+      "url": "{{baseUrl}}/api/partidas/abc",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "entero"
+        }
+      ]
+    },
+    {
+      "_id": "bd64615f-1233-44c3-af1e-a2e275061b3c",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "Crear partida (RN-02 la puntuación la calcula el servidor)",
+      "url": "{{baseUrl}}/api/partidas",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.puntuacion",
+          "action": "equal",
+          "value": "1108"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.id_usuario",
+          "action": "equal",
+          "value": "2"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id_partida",
+          "action": "setto",
+          "value": "{{idPartida}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_usuario\": 2,\n  \"id_minijuego\": 3,\n  \"aciertos\": 11,\n  \"fallos\": 0,\n  \"tiempo_empleado\": 52,\n  \"puntuacion\": 99999\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "b0d203d5-251e-4600-add9-d321dab42325",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "Crear segunda partida del día (RN-01 no cuenta como reto y RN-02 nunca negativa)",
+      "url": "{{baseUrl}}/api/partidas",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.es_reto_diario",
+          "action": "equal",
+          "value": "false"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.puntuacion",
+          "action": "equal",
+          "value": "0"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id_partida",
+          "action": "setto",
+          "value": "{{idPartida2}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_usuario\": 2,\n  \"id_minijuego\": 1,\n  \"aciertos\": 0,\n  \"fallos\": 6,\n  \"tiempo_empleado\": 60\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "1f7cdfa9-a127-483d-8512-86d4062ee739",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Crear partida sin datos obligatorios",
+      "url": "{{baseUrl}}/api/partidas",
+      "method": "POST",
+      "sortNum": 100000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "Faltan datos"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_usuario\": 2,\n  \"aciertos\": 3\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "89efb79f-c80f-4f8f-993c-0897f2b8b2d6",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Crear partida con más de 60 segundos",
+      "url": "{{baseUrl}}/api/partidas",
+      "method": "POST",
+      "sortNum": 110000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "60 segundos"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_usuario\": 2,\n  \"id_minijuego\": 1,\n  \"aciertos\": 3,\n  \"fallos\": 0,\n  \"tiempo_empleado\": 75\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "f1f6470c-c2a1-4cf3-b95d-789e8acab5fb",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Crear partida de un usuario que no existe",
+      "url": "{{baseUrl}}/api/partidas",
+      "method": "POST",
+      "sortNum": 120000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "no existe"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_usuario\": 999,\n  \"id_minijuego\": 1,\n  \"aciertos\": 3,\n  \"fallos\": 0,\n  \"tiempo_empleado\": 60\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "6bcfa067-a04c-4171-9c68-cf0367fe4611",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Crear partida con el JSON mal escrito",
+      "url": "{{baseUrl}}/api/partidas",
+      "method": "POST",
+      "sortNum": 130000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "JSON"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_usuario\": 2,\n  \"aciertos\": \n",
+        "form": []
+      }
+    },
+    {
+      "_id": "3db6cdb5-c925-4f2f-bb5c-8a1d1a68d5ae",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "Modificar partida (RN-02 recalcula la puntuación)",
+      "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
+      "method": "PUT",
+      "sortNum": 140000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.aciertos",
+          "action": "equal",
+          "value": "5"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.puntuacion",
+          "action": "equal",
+          "value": "475"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"aciertos\": 5,\n  \"fallos\": 1,\n  \"tiempo_empleado\": 60,\n  \"puntuacion\": 50000\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "7cc2425b-640d-4582-bb69-dda404157171",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Modificar partida que no existe",
+      "url": "{{baseUrl}}/api/partidas/999",
+      "method": "PUT",
+      "sortNum": 150000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "no encontrada"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"aciertos\": 5,\n  \"fallos\": 1,\n  \"tiempo_empleado\": 60\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "d2f5901a-efb8-4261-9b7e-0e8217d23526",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Modificar partida sin datos obligatorios",
+      "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
+      "method": "PUT",
+      "sortNum": 160000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "Faltan datos"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"aciertos\": 5\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "ed03d63a-98c1-4988-ae49-3aa6d0b48c5b",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "Borrar partida",
+      "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
+      "method": "DELETE",
+      "sortNum": 170000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.mensaje",
+          "action": "contains",
+          "value": "borrada"
+        }
+      ]
+    },
+    {
+      "_id": "5c981ad4-f380-4c5b-aa11-d1e94b4e8859",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Borrar partida que ya no existe",
+      "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
+      "method": "DELETE",
+      "sortNum": 180000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "no encontrada"
+        }
+      ]
+    },
+    {
+      "_id": "55ad1a89-ae82-4295-b41d-b13dfdc4f9c7",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "ERROR - Borrar partida con id que no es un número",
+      "url": "{{baseUrl}}/api/partidas/abc",
+      "method": "DELETE",
+      "sortNum": 190000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "entero"
+        }
+      ]
+    },
+    {
+      "_id": "22425d23-a583-4aa0-a74b-44fc75e6d9c0",
+      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
+      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "name": "Borrar la segunda partida (deja la base de datos como estaba)",
+      "url": "{{baseUrl}}/api/partidas/{{idPartida2}}",
+      "method": "DELETE",
+      "sortNum": 200000,
+      "created": "2026-12-02T16:00:00.000Z",
+      "modified": "2026-12-02T16:00:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    }
+  ],
+  "ref": "da701812-86a9-42f0-9"
+}
