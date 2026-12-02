@@ -11,7 +11,7 @@ import java.util.Properties;
  * Conexión con la base de datos MySQL.
  * Lee los datos del fichero .env de la raíz del proyecto
  * (copia .env.example como .env y pon tu contraseña).
- * Se usará en el Sprint 2 para el CRUD.
+ * La usan todas las clases DAO.
  */
 public class ConexionBD {
 
@@ -23,6 +23,14 @@ public class ConexionBD {
             config.load(fichero);
         } catch (IOException e) {
             System.out.println("No se ha encontrado el fichero .env: " + e.getMessage());
+        }
+
+        // Dentro del servidor (Jetty/Tomcat) hay que cargar el driver a mano,
+        // si no da el error "No suitable driver found"
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            System.out.println("No se encuentra el driver de MySQL: " + e.getMessage());
         }
     }
 
