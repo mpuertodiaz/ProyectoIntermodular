@@ -18,13 +18,14 @@ Hemos clasificado las funcionalidades de MindSprint en cuatro grupos. Lo más im
 
 | Debe tener (Must) | Debería tener (Should) | Podría tener (Could) | No tendrá en este proyecto (Won't) |
 |---|---|---|---|
-| Registro e inicio de sesión con contraseña cifrada (HU-01) | Rachas de días seguidos e insignia de 7 días (RN-03) | Más minijuegos: al menos 2 por categoría | App nativa para iOS o Android |
-| Jugar minijuegos de 60 segundos (HU-02) | Pantalla de estadísticas con el % de aciertos | Modo oscuro | Partidas multijugador en tiempo real |
-| Puntuación calculada en el servidor (RN-02) | Ranking global con los 5 jugadores con más puntos | Más logros (Sin fallos, Explorador…) | Pagos o versión premium |
-| Reto Diario y su clasificación (RN-01) | Menú de pausa durante la partida | Recomendaciones según las categorías en las que falla más el usuario | Modo de apostar puntos entre jugadores |
-| Guardar las partidas y ver el historial | Animaciones de acierto y fallo del prototipo de Figma | Compartir la puntuación en redes sociales | Publicidad dentro de la app |
-| Dashboard con nivel, racha y puntos totales | | | |
-| Eliminar la cuenta y todos sus datos (apartado 3.1) | | | |
+| Registro e inicio de sesión con contraseña cifrada (HU-01, HU-03) | Rachas de días seguidos e insignia de 7 días (RN-03, HU-11) | Más logros (Sin fallos, Explorador…) | App nativa para iOS o Android |
+| Jugar minijuegos de 60 segundos (HU-02, HU-05), uno por categoría (HU-07) | Pantalla de estadísticas con el % de aciertos (HU-10) | Recomendaciones según las categorías en las que falla más el usuario | Partidas multijugador en tiempo real |
+| Puntuación calculada en el servidor (RN-02) | Menú de pausa durante la partida | Compartir la puntuación en redes sociales | Pagos o versión premium |
+| Reto Diario y su clasificación, y ranking global (RN-01, HU-08) | Animaciones de acierto y fallo del prototipo de Figma | | Modo de apostar puntos entre jugadores |
+| Guardar las partidas, ver el historial y la pantalla de resultados (HU-06) | | | Publicidad dentro de la app |
+| Dashboard con nivel, racha y puntos totales (HU-04) | | | Pantalla de administración de minijuegos (HU-12) *· Sprint 3* |
+| Gestionar y eliminar la cuenta con todos sus datos (apartado 3.1, HU-09) | | | Más de un minijuego por categoría (HU-13) *· Sprint 3* |
+| | | | Modo oscuro (HU-14) *· Sprint 3* |
 
 Por qué hemos puesto estas cosas en **Won't**:
 
@@ -33,6 +34,12 @@ Por qué hemos puesto estas cosas en **Won't**:
 - **Pagos o versión premium:** es un proyecto de clase con coste cero.
 - **Apostar puntos:** era parte de otra de las ideas que propusimos al principio (la app de tareas del hogar) y complicaría mucho las reglas de puntuación.
 - **Publicidad:** no aporta nada a los objetivos y va en contra de la minimización de datos del apartado 3.1.
+
+**Actualización del Sprint 3.** Al planificar los sprints que quedan hasta el 19 de febrero (`docs/planificacion.md`), hemos visto que tres historias no caben, así que las hemos pasado a **Won't**:
+
+- **Pantalla de administración de minijuegos (HU-12):** la API ya permite gestionarlos con el rol de administrador, así que se puede hacer desde Thunder Client.
+- **Más de un minijuego por categoría (HU-13):** con uno por categoría se cumple el objetivo de la app. Estaba en *Could*.
+- **Modo oscuro (HU-14):** no aporta a los objetivos. Estaba en *Could*.
 
 ## 3. Definition of Done
 

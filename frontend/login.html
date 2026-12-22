@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSprint · Iniciar sesión</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+
+    <main class="login">
+
+        <!-- Panel oscuro de la izquierda (como en Figma) -->
+        <section class="login-panel">
+            <span class="logo"><span class="logo-icono">M</span> MindSprint</span>
+
+            <div class="login-ejemplo" aria-hidden="true">
+                <div class="login-ejemplo-barra"></div>
+                <p class="login-ejemplo-operacion">7 × 8</p>
+                <div class="login-ejemplo-opciones">
+                    <span>54</span><span class="correcta">56</span><span>63</span><span>48</span>
+                </div>
+            </div>
+
+            <div>
+                <h1 class="texto-portada">60 segundos para despertar la mente.</h1>
+                <p>Retos rápidos de memoria, cálculo, atención y lenguaje. Juega desde el navegador, sin instalar nada, y mira cómo mejoras cada día.</p>
+            </div>
+        </section>
+
+        <!-- Formulario -->
+        <section class="login-formulario">
+            <div class="tarjeta">
+                <h2>Iniciar sesión</h2>
+                <p class="texto-suave texto-pequeno">Entra con tu cuenta para ver tu historial de partidas.</p>
+
+                <p class="aviso-error" id="aviso-error" role="alert" hidden></p>
+
+                <form id="form-login">
+                    <div class="campo">
+                        <label class="campo-etiqueta" for="email">Correo electrónico</label>
+                        <input class="campo-control" id="email" name="email" type="email" required autocomplete="email">
+                    </div>
+
+                    <div class="campo">
+                        <label class="campo-etiqueta" for="password">Contraseña</label>
+                        <input class="campo-control" id="password" name="password" type="password" required autocomplete="current-password">
+                    </div>
+
+                    <button class="btn btn-primario btn-bloque" id="boton-entrar" type="submit">Iniciar sesión</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
