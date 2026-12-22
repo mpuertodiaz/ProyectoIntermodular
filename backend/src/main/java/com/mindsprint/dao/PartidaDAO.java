@@ -1,5 +1,6 @@
 package com.mindsprint.dao;
 
+import com.mindsprint.modelo.Minijuego;
 import com.mindsprint.modelo.Partida;
 import com.mindsprint.util.ConexionBD;
 
@@ -47,6 +48,40 @@ public class PartidaDAO {
             ps.setInt(1, idUsuario);
             try (ResultSet rs = ps.executeQuery()) {
                 return leerLista(rs);
+            }
+        }
+    }
+
+    /**
+     * Partidas de un usuario con los datos de su minijuego (nombre y categoría).
+     * Combina dos tablas con un JOIN: es lo que en MongoDB sería populate().
+     */
+    public List<Partida> listarConMinijuegoPorUsuario(int idUsuario) throws SQLException {
+        String sql = "SELECT p.id_partida, p.id_usuario, p.id_minijuego, p.puntuacion, p.aciertos, "
+                + "p.fallos, p.tiempo_empleado, p.fecha_partida, p.es_reto_diario, "
+                + "m.nombre, m.categoria, m.descripcion, m.nivel_dificultad_base "
+                + "FROM partida p JOIN minijuego m ON p.id_minijuego = m.id_minijuego "
+                + "WHERE p.id_usuario = ? ORDER BY p.fecha_partida DESC";
+
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Partida> partidas = new ArrayList<>();
+                while (rs.next()) {
+                    Partida p = leerPartida(rs);
+
+                    Minijuego m = new Minijuego();
+                    m.setIdMinijuego(rs.getInt("id_minijuego"));
+                    m.setNombre(rs.getString("nombre"));
+                    m.setCategoria(rs.getString("categoria"));
+                    m.setDescripcion(rs.getString("descripcion"));
+                    m.setNivelDificultadBase(rs.getInt("nivel_dificultad_base"));
+                    p.setMinijuego(m);
+
+                    partidas.add(p);
+                }
+                return partidas;
             }
         }
     }

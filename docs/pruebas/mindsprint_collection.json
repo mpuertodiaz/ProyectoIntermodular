@@ -1,37 +1,326 @@
 {
   "clientName": "Thunder Client",
   "collectionName": "MindSprint",
-  "collectionId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-  "dateExported": "2026-12-02T16:00:00.000Z",
+  "collectionId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+  "dateExported": "2026-12-22T16:00:00.000Z",
   "version": "1.2",
   "folders": [
     {
-      "_id": "7f565a77-0950-4d37-8914-b3b7bb427baa",
-      "name": "Estado",
+      "_id": "1a34ff76-51f8-472a-a3af-7197eff799cb",
+      "name": "Auth",
       "containerId": "",
-      "created": "2026-12-02T16:00:00.000Z",
+      "created": "2026-12-22T16:00:00.000Z",
       "sortNum": 10000
     },
     {
-      "_id": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "_id": "60d3cf89-feb1-4dd5-baa2-958db76eb03e",
+      "name": "Estado",
+      "containerId": "",
+      "created": "2026-12-22T16:00:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
       "name": "Partidas",
       "containerId": "",
-      "created": "2026-12-02T16:00:00.000Z",
-      "sortNum": 20000
+      "created": "2026-12-22T16:00:00.000Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "Minijuegos",
+      "containerId": "",
+      "created": "2026-12-22T16:00:00.000Z",
+      "sortNum": 40000
+    },
+    {
+      "_id": "71ed96f4-60ea-4361-ae29-df787a20e0a7",
+      "name": "Usuarios (rutas que combinan tablas)",
+      "containerId": "",
+      "created": "2026-12-22T16:00:00.000Z",
+      "sortNum": 50000
     }
   ],
   "requests": [
     {
-      "_id": "b2ecd1d3-565b-4487-81f5-bcabb79e0cf0",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "7f565a77-0950-4d37-8914-b3b7bb427baa",
+      "_id": "70314221-6d86-4ff6-9eab-5b8dd5f51a6c",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "1a34ff76-51f8-472a-a3af-7197eff799cb",
+      "name": "Login usuario (guarda {{token}})",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.token",
+          "action": "istype",
+          "value": "string"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.usuario.rol",
+          "action": "equal",
+          "value": "usuario"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.usuario.id_usuario",
+          "action": "setto",
+          "value": "{{idUsuario}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"ana.garcia@example.com\",\n  \"password\": \"Prueba123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "33a42dc0-7a41-49b5-8756-ee2429ba468e",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "1a34ff76-51f8-472a-a3af-7197eff799cb",
+      "name": "Login admin (guarda {{tokenAdmin}})",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.token",
+          "action": "istype",
+          "value": "string"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.usuario.rol",
+          "action": "equal",
+          "value": "admin"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{tokenAdmin}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@mindsprint.es\",\n  \"password\": \"Prueba123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "14d87a32-3a88-4e64-bc5e-948cf443a875",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "1a34ff76-51f8-472a-a3af-7197eff799cb",
+      "name": "ERROR 401 - Login con contraseña incorrecta",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "incorrectos"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"ana.garcia@example.com\",\n  \"password\": \"Incorrecta1\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "0d0bb10b-67fa-499e-98ca-c376eace7cf7",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "1a34ff76-51f8-472a-a3af-7197eff799cb",
+      "name": "ERROR 409 - Registro con un email repetido",
+      "url": "{{baseUrl}}/api/auth/registro",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "email"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"username\": \"ana_copia\",\n  \"email\": \"ana.garcia@example.com\",\n  \"password\": \"Prueba123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "1782eed3-f511-4100-b9c2-83f3e2d7ce11",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "1a34ff76-51f8-472a-a3af-7197eff799cb",
+      "name": "ERROR 400 - Registro con contraseña débil (HU-01)",
+      "url": "{{baseUrl}}/api/auth/registro",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "mayúscula"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"username\": \"jugador_nuevo\",\n  \"email\": \"nuevo@example.com\",\n  \"password\": \"corta\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "8ed0dd7a-3372-4bf2-b901-c63a6a3d1298",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "1a34ff76-51f8-472a-a3af-7197eff799cb",
+      "name": "Mis datos con sesión (sin la contraseña)",
+      "url": "{{baseUrl}}/api/auth/yo",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.username",
+          "action": "equal",
+          "value": "ana_sprint"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.rol",
+          "action": "equal",
+          "value": "usuario"
+        }
+      ]
+    },
+    {
+      "_id": "03c73547-e1a9-440e-ac7d-eb9fd3ca837e",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "1a34ff76-51f8-472a-a3af-7197eff799cb",
+      "name": "ERROR 401 - Mis datos sin sesión",
+      "url": "{{baseUrl}}/api/auth/yo",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "iniciar sesión"
+        }
+      ]
+    },
+    {
+      "_id": "b9764fda-c442-4eae-bfbd-f5cbc20ae940",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "60d3cf89-feb1-4dd5-baa2-958db76eb03e",
       "name": "Comprobar que el servidor está arrancado",
       "url": "{{baseUrl}}/api/estado",
       "method": "GET",
-      "sortNum": 10000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 80000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "none"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -48,16 +337,20 @@
       ]
     },
     {
-      "_id": "91a86824-b794-4e04-8741-ab1511de8d29",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "Listar partidas",
+      "_id": "da2ed530-b619-42b6-92de-dea82f63e610",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "Listar mis partidas (usuario)",
       "url": "{{baseUrl}}/api/partidas",
       "method": "GET",
-      "sortNum": 20000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 90000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -74,68 +367,109 @@
       ]
     },
     {
-      "_id": "99c6ea35-2a01-4201-9a5f-4ad1c9a57020",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "Listar partidas de un usuario",
-      "url": "{{baseUrl}}/api/partidas?usuario=3",
+      "_id": "ad1fd235-0740-453f-9e40-df953082723d",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 401 - Listar partidas sin sesión",
+      "url": "{{baseUrl}}/api/partidas",
       "method": "GET",
-      "sortNum": 30000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 100000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "none"
+      },
       "tests": [
         {
           "type": "res-code",
           "custom": "",
           "action": "equal",
-          "value": "200"
-        },
-        {
-          "type": "json-query",
-          "custom": "json",
-          "action": "istype",
-          "value": "array"
-        }
-      ]
-    },
-    {
-      "_id": "0d816756-93a3-4f62-b3a6-162e76840a8c",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Listar con usuario que no es un número",
-      "url": "{{baseUrl}}/api/partidas?usuario=abc",
-      "method": "GET",
-      "sortNum": 40000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
-      "headers": [],
-      "tests": [
-        {
-          "type": "res-code",
-          "custom": "",
-          "action": "equal",
-          "value": "400"
+          "value": "401"
         },
         {
           "type": "json-query",
           "custom": "json.error",
           "action": "contains",
-          "value": "entero"
+          "value": "iniciar sesión"
         }
       ]
     },
     {
-      "_id": "d89f29ba-1aac-422f-9723-710bb6f243b4",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "Obtener partida 1",
+      "_id": "1ce198ee-2022-45c8-aad5-9fbbc253422c",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 403 - Usuario pide las partidas de otro usuario",
+      "url": "{{baseUrl}}/api/partidas?usuario=3",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "permiso"
+        }
+      ]
+    },
+    {
+      "_id": "4ac47332-36c3-4fed-91c5-0368bf18659e",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "Listar todas las partidas (admin)",
+      "url": "{{baseUrl}}/api/partidas",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json",
+          "action": "istype",
+          "value": "array"
+        }
+      ]
+    },
+    {
+      "_id": "703e8d77-76fe-437b-bcf5-f8bd25b10704",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "Obtener una partida suya (usuario)",
       "url": "{{baseUrl}}/api/partidas/1",
       "method": "GET",
-      "sortNum": 50000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 130000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -158,16 +492,50 @@
       ]
     },
     {
-      "_id": "40cd0129-2e20-4d80-8c9b-4b482cc3be9f",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Obtener partida que no existe",
+      "_id": "c406a2e5-3508-4ad8-8b95-2cd4ab533fdb",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 403 - Obtener la partida de otro usuario",
+      "url": "{{baseUrl}}/api/partidas/9",
+      "method": "GET",
+      "sortNum": 140000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "permiso"
+        }
+      ]
+    },
+    {
+      "_id": "1b092762-277f-4420-b101-2912c35708b3",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 404 - Obtener partida que no existe",
       "url": "{{baseUrl}}/api/partidas/999",
       "method": "GET",
-      "sortNum": 60000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 150000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -184,16 +552,20 @@
       ]
     },
     {
-      "_id": "e13b7620-71b9-4bdb-a6ac-a33315c8db3c",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Obtener partida con id que no es un número",
+      "_id": "307615f1-26c6-4a44-b4ef-1075155c296e",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 400 - Obtener partida con id que no es un número",
       "url": "{{baseUrl}}/api/partidas/abc",
       "method": "GET",
-      "sortNum": 70000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 160000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -210,16 +582,20 @@
       ]
     },
     {
-      "_id": "bd64615f-1233-44c3-af1e-a2e275061b3c",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
+      "_id": "734d6d66-1a30-4610-a646-178c867d16f5",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
       "name": "Crear partida (RN-02 la puntuación la calcula el servidor)",
       "url": "{{baseUrl}}/api/partidas",
       "method": "POST",
-      "sortNum": 80000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 170000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -237,7 +613,7 @@
           "type": "json-query",
           "custom": "json.id_usuario",
           "action": "equal",
-          "value": "2"
+          "value": "{{idUsuario}}"
         },
         {
           "type": "set-env-var",
@@ -248,21 +624,25 @@
       ],
       "body": {
         "type": "json",
-        "raw": "{\n  \"id_usuario\": 2,\n  \"id_minijuego\": 3,\n  \"aciertos\": 11,\n  \"fallos\": 0,\n  \"tiempo_empleado\": 52,\n  \"puntuacion\": 99999\n}",
+        "raw": "{\n  \"id_minijuego\": 3,\n  \"aciertos\": 11,\n  \"fallos\": 0,\n  \"tiempo_empleado\": 52,\n  \"puntuacion\": 99999\n}",
         "form": []
       }
     },
     {
-      "_id": "b0d203d5-251e-4600-add9-d321dab42325",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "Crear segunda partida del día (RN-01 no cuenta como reto y RN-02 nunca negativa)",
+      "_id": "189c9afb-a38e-4ae0-b384-b37168b9d5dc",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "Crear segunda partida del día (RN-01 no es reto, RN-02 nunca negativa)",
       "url": "{{baseUrl}}/api/partidas",
       "method": "POST",
-      "sortNum": 90000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 180000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -291,21 +671,25 @@
       ],
       "body": {
         "type": "json",
-        "raw": "{\n  \"id_usuario\": 2,\n  \"id_minijuego\": 1,\n  \"aciertos\": 0,\n  \"fallos\": 6,\n  \"tiempo_empleado\": 60\n}",
+        "raw": "{\n  \"id_minijuego\": 1,\n  \"aciertos\": 0,\n  \"fallos\": 6,\n  \"tiempo_empleado\": 60\n}",
         "form": []
       }
     },
     {
-      "_id": "1f7cdfa9-a127-483d-8512-86d4062ee739",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Crear partida sin datos obligatorios",
+      "_id": "709ca4b9-6e33-4dce-b261-faa07c2ad57e",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 400 - Crear partida sin datos obligatorios",
       "url": "{{baseUrl}}/api/partidas",
       "method": "POST",
-      "sortNum": 100000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 190000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -322,21 +706,25 @@
       ],
       "body": {
         "type": "json",
-        "raw": "{\n  \"id_usuario\": 2,\n  \"aciertos\": 3\n}",
+        "raw": "{\n  \"aciertos\": 3\n}",
         "form": []
       }
     },
     {
-      "_id": "89efb79f-c80f-4f8f-993c-0897f2b8b2d6",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Crear partida con más de 60 segundos",
+      "_id": "7fd97185-13d5-4464-bedf-c07b70b0a258",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 400 - Crear partida con más de 60 segundos",
       "url": "{{baseUrl}}/api/partidas",
       "method": "POST",
-      "sortNum": 110000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 200000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -353,27 +741,31 @@
       ],
       "body": {
         "type": "json",
-        "raw": "{\n  \"id_usuario\": 2,\n  \"id_minijuego\": 1,\n  \"aciertos\": 3,\n  \"fallos\": 0,\n  \"tiempo_empleado\": 75\n}",
+        "raw": "{\n  \"id_minijuego\": 1,\n  \"aciertos\": 3,\n  \"fallos\": 0,\n  \"tiempo_empleado\": 75\n}",
         "form": []
       }
     },
     {
-      "_id": "f1f6470c-c2a1-4cf3-b95d-789e8acab5fb",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Crear partida de un usuario que no existe",
+      "_id": "0b39bb74-3292-4d42-96eb-1acc656e02c7",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 404 - Crear partida de un minijuego que no existe",
       "url": "{{baseUrl}}/api/partidas",
       "method": "POST",
-      "sortNum": 120000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 210000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
         {
           "type": "res-code",
           "custom": "",
           "action": "equal",
-          "value": "400"
+          "value": "404"
         },
         {
           "type": "json-query",
@@ -384,21 +776,25 @@
       ],
       "body": {
         "type": "json",
-        "raw": "{\n  \"id_usuario\": 999,\n  \"id_minijuego\": 1,\n  \"aciertos\": 3,\n  \"fallos\": 0,\n  \"tiempo_empleado\": 60\n}",
+        "raw": "{\n  \"id_minijuego\": 999,\n  \"aciertos\": 3,\n  \"fallos\": 0,\n  \"tiempo_empleado\": 60\n}",
         "form": []
       }
     },
     {
-      "_id": "6bcfa067-a04c-4171-9c68-cf0367fe4611",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Crear partida con el JSON mal escrito",
+      "_id": "4924db78-95df-47af-982a-73d87a398553",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 400 - Crear partida con el JSON mal escrito",
       "url": "{{baseUrl}}/api/partidas",
       "method": "POST",
-      "sortNum": 130000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 220000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -415,21 +811,60 @@
       ],
       "body": {
         "type": "json",
-        "raw": "{\n  \"id_usuario\": 2,\n  \"aciertos\": \n",
+        "raw": "{\n  \"id_minijuego\": 1,\n  \"aciertos\": \n",
         "form": []
       }
     },
     {
-      "_id": "3db6cdb5-c925-4f2f-bb5c-8a1d1a68d5ae",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "Modificar partida (RN-02 recalcula la puntuación)",
+      "_id": "fbafd730-c7c7-47a8-bbc6-60596b8c1d90",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 403 - Modificar partida siendo usuario",
       "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
       "method": "PUT",
-      "sortNum": 140000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 230000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "permiso"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"aciertos\": 5,\n  \"fallos\": 1,\n  \"tiempo_empleado\": 60\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "e940e2a6-1ded-412d-90ae-baefe0368558",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "Modificar partida siendo admin (RN-02 recalcula)",
+      "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
+      "method": "PUT",
+      "sortNum": 240000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -457,16 +892,20 @@
       }
     },
     {
-      "_id": "7cc2425b-640d-4582-bb69-dda404157171",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Modificar partida que no existe",
+      "_id": "a007279e-4bad-4666-bf03-61802b99987b",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 404 - Modificar partida que no existe",
       "url": "{{baseUrl}}/api/partidas/999",
       "method": "PUT",
-      "sortNum": 150000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 250000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -488,16 +927,20 @@
       }
     },
     {
-      "_id": "d2f5901a-efb8-4261-9b7e-0e8217d23526",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Modificar partida sin datos obligatorios",
+      "_id": "22398ebb-30a3-42b9-b413-9e9cc0905ced",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 400 - Modificar partida sin datos obligatorios",
       "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
       "method": "PUT",
-      "sortNum": 160000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 260000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -519,16 +962,50 @@
       }
     },
     {
-      "_id": "ed03d63a-98c1-4988-ae49-3aa6d0b48c5b",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "Borrar partida",
+      "_id": "06c3db19-2468-47d0-8a99-8d7b6db6d758",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 403 - Borrar partida siendo usuario",
       "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
       "method": "DELETE",
-      "sortNum": 170000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 270000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "permiso"
+        }
+      ]
+    },
+    {
+      "_id": "befa34c2-16c9-4f60-9c40-e8ee86ef6690",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "Borrar partida siendo admin",
+      "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
+      "method": "DELETE",
+      "sortNum": 280000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -545,16 +1022,20 @@
       ]
     },
     {
-      "_id": "5c981ad4-f380-4c5b-aa11-d1e94b4e8859",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Borrar partida que ya no existe",
+      "_id": "d594e0b1-edc2-4d63-8f74-fe54acbd0d82",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "ERROR 404 - Borrar partida que ya no existe",
       "url": "{{baseUrl}}/api/partidas/{{idPartida}}",
       "method": "DELETE",
-      "sortNum": 180000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 290000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -571,16 +1052,101 @@
       ]
     },
     {
-      "_id": "55ad1a89-ae82-4295-b41d-b13dfdc4f9c7",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "ERROR - Borrar partida con id que no es un número",
-      "url": "{{baseUrl}}/api/partidas/abc",
+      "_id": "9267be8c-3b8e-4847-bff7-3b20456a8841",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "94b91b5a-923f-43e8-ace0-8b7431a7ff45",
+      "name": "Borrar la segunda partida (deja la base de datos como estaba)",
+      "url": "{{baseUrl}}/api/partidas/{{idPartida2}}",
       "method": "DELETE",
-      "sortNum": 190000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "sortNum": 300000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "235f07e7-f6c5-4305-9f76-4f477df5540f",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "Listar minijuegos (público, sin sesión)",
+      "url": "{{baseUrl}}/api/minijuegos",
+      "method": "GET",
+      "sortNum": 310000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json",
+          "action": "istype",
+          "value": "array"
+        }
+      ]
+    },
+    {
+      "_id": "9a16a2ee-5713-49ce-ba09-891d4aef5202",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "Filtrar minijuegos por categoría",
+      "url": "{{baseUrl}}/api/minijuegos?categoria=Memoria",
+      "method": "GET",
+      "sortNum": 320000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json",
+          "action": "istype",
+          "value": "array"
+        }
+      ]
+    },
+    {
+      "_id": "73e9b2f6-d41f-4442-8dd6-bfa6aaa172d3",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "ERROR 400 - Filtrar por una categoría que no existe",
+      "url": "{{baseUrl}}/api/minijuegos?categoria=Deportes",
+      "method": "GET",
+      "sortNum": 330000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
       "tests": [
         {
           "type": "res-code",
@@ -592,30 +1158,504 @@
           "type": "json-query",
           "custom": "json.error",
           "action": "contains",
-          "value": "entero"
+          "value": "Categoría"
         }
       ]
     },
     {
-      "_id": "22425d23-a583-4aa0-a74b-44fc75e6d9c0",
-      "colId": "715074f2-0eab-40b7-9d3e-c70c2c6886f9",
-      "containerId": "3d17cc0d-cc82-4998-b44d-3f8994073526",
-      "name": "Borrar la segunda partida (deja la base de datos como estaba)",
-      "url": "{{baseUrl}}/api/partidas/{{idPartida2}}",
-      "method": "DELETE",
-      "sortNum": 200000,
-      "created": "2026-12-02T16:00:00.000Z",
-      "modified": "2026-12-02T16:00:00.000Z",
+      "_id": "af6ac386-ede4-471f-9cc1-d9f596779020",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "Obtener un minijuego",
+      "url": "{{baseUrl}}/api/minijuegos/2",
+      "method": "GET",
+      "sortNum": 340000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
       "headers": [],
+      "auth": {
+        "type": "none"
+      },
       "tests": [
         {
           "type": "res-code",
           "custom": "",
           "action": "equal",
           "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.nombre",
+          "action": "equal",
+          "value": "Parejas Ocultas"
+        }
+      ]
+    },
+    {
+      "_id": "abc42336-c12b-4dac-b0dc-5414d14fc221",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "ERROR 404 - Obtener minijuego que no existe",
+      "url": "{{baseUrl}}/api/minijuegos/999",
+      "method": "GET",
+      "sortNum": 350000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "no encontrado"
+        }
+      ]
+    },
+    {
+      "_id": "98039094-b78a-43ae-84f9-1fa38d38c5d5",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "ERROR 401 - Crear minijuego sin sesión",
+      "url": "{{baseUrl}}/api/minijuegos",
+      "method": "POST",
+      "sortNum": 360000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Torre de Hanoi\",\n  \"categoria\": \"Logica\",\n  \"descripcion\": \"Mueve los discos de una torre a otra\",\n  \"nivel_dificultad_base\": 3\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c168aaf9-c120-4bc4-939b-34d0b83b4af6",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "ERROR 403 - Crear minijuego siendo usuario",
+      "url": "{{baseUrl}}/api/minijuegos",
+      "method": "POST",
+      "sortNum": 370000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "permiso"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Torre de Hanoi\",\n  \"categoria\": \"Logica\",\n  \"descripcion\": \"Mueve los discos de una torre a otra\",\n  \"nivel_dificultad_base\": 3\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "26b95544-88f5-4a8c-bff4-a806c6a6bf29",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "Crear minijuego siendo admin",
+      "url": "{{baseUrl}}/api/minijuegos",
+      "method": "POST",
+      "sortNum": 380000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.nombre",
+          "action": "equal",
+          "value": "Torre de Hanoi"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id_minijuego",
+          "action": "setto",
+          "value": "{{idMinijuego}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Torre de Hanoi\",\n  \"categoria\": \"Logica\",\n  \"descripcion\": \"Mueve los discos de una torre a otra\",\n  \"nivel_dificultad_base\": 3\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "f8b5929f-514b-4380-8362-a23de117229e",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "ERROR 409 - Crear minijuego con un nombre repetido",
+      "url": "{{baseUrl}}/api/minijuegos",
+      "method": "POST",
+      "sortNum": 390000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "nombre"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Torre de Hanoi\",\n  \"categoria\": \"Logica\",\n  \"descripcion\": \"Mueve los discos de una torre a otra\",\n  \"nivel_dificultad_base\": 3\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "de691c56-49c6-4c44-b6fb-08b29411c312",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "ERROR 400 - Crear minijuego con dificultad 9",
+      "url": "{{baseUrl}}/api/minijuegos",
+      "method": "POST",
+      "sortNum": 400000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "entre 1 y 5"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Otro juego\",\n  \"categoria\": \"Logica\",\n  \"nivel_dificultad_base\": 9\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c5d8a6e7-dc96-4a3a-a9b1-ecbe545a9d8b",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "Modificar minijuego siendo admin",
+      "url": "{{baseUrl}}/api/minijuegos/{{idMinijuego}}",
+      "method": "PUT",
+      "sortNum": 410000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.nivel_dificultad_base",
+          "action": "equal",
+          "value": "4"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Torre de Hanoi\",\n  \"categoria\": \"Logica\",\n  \"descripcion\": \"Mueve los discos de una torre a otra\",\n  \"nivel_dificultad_base\": 4\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "2bbafabe-8edc-46c6-b103-c8d03d071d8d",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "ERROR 409 - Borrar un minijuego que tiene partidas",
+      "url": "{{baseUrl}}/api/minijuegos/1",
+      "method": "DELETE",
+      "sortNum": 420000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "partidas"
+        }
+      ]
+    },
+    {
+      "_id": "85b561a8-bc6d-4705-8e5f-34fb0a65d80a",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "Borrar minijuego siendo admin",
+      "url": "{{baseUrl}}/api/minijuegos/{{idMinijuego}}",
+      "method": "DELETE",
+      "sortNum": 430000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.mensaje",
+          "action": "contains",
+          "value": "borrado"
+        }
+      ]
+    },
+    {
+      "_id": "289aa884-64fa-440e-8207-c331c130a6e0",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "b1a29a92-6896-4314-8439-37ad3d9c7722",
+      "name": "ERROR 404 - Borrar un minijuego que ya no existe",
+      "url": "{{baseUrl}}/api/minijuegos/{{idMinijuego}}",
+      "method": "DELETE",
+      "sortNum": 440000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ]
+    },
+    {
+      "_id": "f66e3f0c-441b-4817-98cc-b29835b5b58e",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "71ed96f4-60ea-4361-ae29-df787a20e0a7",
+      "name": "Mi historial con el nombre de cada minijuego (JOIN)",
+      "url": "{{baseUrl}}/api/usuarios/{{idUsuario}}/partidas",
+      "method": "GET",
+      "sortNum": 450000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json",
+          "action": "istype",
+          "value": "array"
+        }
+      ]
+    },
+    {
+      "_id": "4f94c49d-2ff7-49aa-8431-408b5464b870",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "71ed96f4-60ea-4361-ae29-df787a20e0a7",
+      "name": "ERROR 403 - Ver el historial de otro usuario",
+      "url": "{{baseUrl}}/api/usuarios/2/partidas",
+      "method": "GET",
+      "sortNum": 460000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "permiso"
+        }
+      ]
+    },
+    {
+      "_id": "26977557-2550-455f-a2e2-d6618667fd4a",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "71ed96f4-60ea-4361-ae29-df787a20e0a7",
+      "name": "Ver el historial de otro usuario siendo admin",
+      "url": "{{baseUrl}}/api/usuarios/2/partidas",
+      "method": "GET",
+      "sortNum": 470000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json",
+          "action": "istype",
+          "value": "array"
+        }
+      ]
+    },
+    {
+      "_id": "91a0c0d8-886f-4e6d-8a60-8158542a679f",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "71ed96f4-60ea-4361-ae29-df787a20e0a7",
+      "name": "ERROR 404 - Historial de un usuario que no existe",
+      "url": "{{baseUrl}}/api/usuarios/999/partidas",
+      "method": "GET",
+      "sortNum": 480000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "no encontrado"
+        }
+      ]
+    },
+    {
+      "_id": "e79445d3-9559-4530-93fc-22e7a8de990e",
+      "colId": "eac18ca0-aefd-465d-9176-5db95ca737ca",
+      "containerId": "71ed96f4-60ea-4361-ae29-df787a20e0a7",
+      "name": "ERROR 401 - Historial sin sesión",
+      "url": "{{baseUrl}}/api/usuarios/1/partidas",
+      "method": "GET",
+      "sortNum": 490000,
+      "created": "2026-12-22T16:00:00.000Z",
+      "modified": "2026-12-22T16:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
         }
       ]
     }
   ],
-  "ref": "da701812-86a9-42f0-9"
+  "ref": "12030ae6-68dd-4a48-8"
 }
