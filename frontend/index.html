@@ -51,7 +51,7 @@
     <main class="contenedor">
         <h1>Guía de estilo de MindSprint</h1>
         <p class="texto-suave">Colores, tipografías y tamaños de Figma configurados en <code>css/estilos.css</code>.</p>
-        <p><a href="componentes.html">Ver el catálogo de componentes →</a></p>
+        <p><a href="componentes.html">Ver el catálogo de componentes →</a> · <a href="login.html">Entrar en la aplicación →</a></p>
 
         <h2>Colores</h2>
         <div class="paleta">
@@ -80,6 +80,12 @@
         </div>
     </main>
 
-    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        // Prueba: comprueba si el backend está arrancado (GET /api/estado)
+        peticionApi("/estado")
+            .then(datos => console.log("Backend conectado:", datos))
+            .catch(() => console.log("El backend no está arrancado"));
+    </script>
 </body>
 </html>

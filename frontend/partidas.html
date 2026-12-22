@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSprint · Mi historial</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+
+    <header class="cabecera">
+        <span class="logo"><span class="logo-icono">M</span> MindSprint</span>
+        <div class="cabecera-usuario">
+            <span id="nombre-usuario"></span>
+            <button class="btn btn-secundario" id="boton-salir" type="button">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <p class="aviso-error" id="aviso-error" role="alert" hidden></p>
+
+        <!-- Resumen: datos reales de GET /api/auth/yo -->
+        <section class="tarjeta">
+            <h1 id="saludo">Hola</h1>
+            <div class="resumen">
+                <div class="resumen-dato"><p>Nivel</p><strong id="dato-nivel">-</strong></div>
+                <div class="resumen-dato"><p>Racha</p><strong id="dato-racha">-</strong></div>
+                <div class="resumen-dato"><p>Puntos totales</p><strong id="dato-puntos">-</strong></div>
+            </div>
+        </section>
+
+        <!-- Historial: datos reales de GET /api/usuarios/{id}/partidas -->
+        <section>
+            <div class="titulo-seccion">
+                <h2>Mis partidas</h2>
+                <span class="texto-suave texto-pequeno" id="total-partidas"></span>
+            </div>
+            <div class="lista-partidas" id="lista-partidas">
+                <p class="texto-suave">Cargando partidas...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/partidas.js"></script>
+</body>
+</html>

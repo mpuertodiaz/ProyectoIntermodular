@@ -1,0 +1,236 @@
+/* =========================================================
+   MindSprint - Estilos de las páginas (login e historial)
+   Solo la colocación de cada pantalla. Los botones, campos y
+   tarjetas son los componentes de componentes.css (Sprint 1).
+   ========================================================= */
+
+/* ---------- Logo ---------- */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-s);
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-h3);
+    font-weight: 700;
+    color: inherit;
+    text-decoration: none;
+}
+
+.logo-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--color-primario);
+    color: var(--color-amarillo);
+    font-size: var(--texto-normal);
+}
+
+/* ---------- Aviso de error (mensaje que devuelve la API) ---------- */
+.aviso-error {
+    margin: 0 0 var(--espacio-m);
+    padding: 12px var(--espacio-m);
+    border-radius: var(--radio);
+    background-color: var(--color-fallo-fondo);
+    color: var(--color-fallo-texto);
+    font-size: var(--texto-pequeno);
+}
+
+/* ---------- Pantalla de login: panel oscuro + formulario ---------- */
+.login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--espacio-xl);
+    background-color: var(--color-oscuro);
+    color: var(--color-blanco);
+}
+
+.login-panel .texto-portada {
+    margin: 0 0 var(--espacio-m);
+}
+
+.login-panel p {
+    max-width: 420px;
+    color: var(--color-texto-claro);
+}
+
+.login-ejemplo {
+    max-width: 320px;
+    padding: var(--espacio-l);
+    border-radius: var(--radio-tarjeta);
+    background-color: var(--color-blanco);
+    color: var(--color-oscuro);
+}
+
+.login-ejemplo-barra {
+    height: 6px;
+    margin-bottom: var(--espacio-m);
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--color-amarillo) 60%, var(--color-gris) 60%);
+}
+
+.login-panel .login-ejemplo-operacion {
+    margin: 0 0 var(--espacio-m);
+    font-family: var(--fuente-titulos);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--color-oscuro);
+}
+
+.login-ejemplo-opciones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--espacio-s);
+}
+
+.login-ejemplo-opciones span {
+    padding: 10px 0;
+    border-radius: var(--radio);
+    background-color: var(--color-gris);
+    text-align: center;
+    font-weight: 600;
+}
+
+.login-ejemplo-opciones .correcta {
+    background-color: var(--color-acierto);
+    color: var(--color-blanco);
+}
+
+.login-formulario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--espacio-xl);
+}
+
+.login-formulario .tarjeta {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* ---------- Cabecera de las páginas con sesión ---------- */
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--espacio-m) var(--espacio-xl);
+    background-color: var(--color-blanco);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.cabecera-usuario {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-m);
+    font-weight: 600;
+}
+
+/* ---------- Resumen del usuario (nivel, racha, puntos) ---------- */
+.contenedor > .tarjeta {
+    margin-bottom: var(--espacio-xl);
+}
+
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espacio-m);
+}
+
+.resumen-dato {
+    padding: var(--espacio-m);
+    border-radius: var(--radio);
+    background-color: var(--color-fondo);
+}
+
+.resumen-dato p {
+    margin: 0;
+    font-size: var(--texto-pequeno);
+    color: var(--color-texto-suave);
+}
+
+.resumen-dato strong {
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-h2);
+}
+
+/* ---------- Historial de partidas ---------- */
+.titulo-seccion {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.lista-partidas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--espacio-m);
+}
+
+.tarjeta-partida {
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-partida-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.tarjeta-partida .tarjeta-icono {
+    margin-bottom: var(--espacio-m);
+}
+
+.tarjeta-partida-puntos {
+    margin: var(--espacio-m) 0 0;
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-h1);
+    font-weight: 700;
+}
+
+.tarjeta-partida-puntos span {
+    font-size: var(--texto-pequeno);
+    font-weight: 500;
+    color: var(--color-texto-suave);
+}
+
+.texto-acierto {
+    color: var(--color-acierto);
+}
+
+.texto-fallo {
+    color: var(--color-fallo);
+}
+
+/* Lógica no está en el diseño de Figma (solo hay 4 categorías): usamos el azul principal */
+.categoria-logica {
+    --color-categoria: var(--color-primario);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 768px) {
+    .login {
+        grid-template-columns: 1fr;
+    }
+
+    .login-ejemplo {
+        display: none;
+    }
+
+    .cabecera {
+        padding: var(--espacio-m);
+    }
+
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+}
