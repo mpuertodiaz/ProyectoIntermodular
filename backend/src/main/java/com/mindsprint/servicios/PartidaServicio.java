@@ -34,6 +34,17 @@ public class PartidaServicio {
         return partidaDAO.listarPorUsuario(idUsuario);
     }
 
+    /**
+     * Partidas de un usuario con el nombre y la categoría de cada minijuego (JOIN).
+     * Se usa en GET /api/usuarios/{id}/partidas y en el historial del frontend.
+     */
+    public List<Partida> listarConMinijuego(int idUsuario) throws SQLException {
+        if (!usuarioDAO.existe(idUsuario)) {
+            throw new ErrorApi(404, "Usuario no encontrado");
+        }
+        return partidaDAO.listarConMinijuegoPorUsuario(idUsuario);
+    }
+
     public Partida obtener(int id) throws SQLException {
         Partida partida = partidaDAO.buscarPorId(id);
         if (partida == null) {
@@ -46,20 +57,24 @@ public class PartidaServicio {
 
     /**
      * Guarda una partida terminada.
+     * La partida se guarda siempre a nombre del usuario que ha iniciado sesión (el del token),
+     * aunque en el JSON venga otro id_usuario: así nadie puede guardar partidas en nombre de otro.
      * Aplica RN-02 (puntuación), RN-01 (reto diario) y RN-03 (racha y logros).
      */
-    public Partida crear(Partida datos) throws SQLException {
+    public Partida crear(Partida datos, int idUsuarioSesion) throws SQLException {
         // Datos obligatorios
-        if (datos.getIdUsuario() == null || datos.getIdMinijuego() == null) {
-            throw new ErrorApi(400, "Faltan datos: id_usuario e id_minijuego son obligatorios");
+        if (datos.getIdMinijuego() == null) {
+            throw new ErrorApi(400, "Faltan datos: id_minijuego es obligatorio");
         }
         validarResultados(datos);
 
-        if (!usuarioDAO.existe(datos.getIdUsuario())) {
-            throw new ErrorApi(400, "El usuario " + datos.getIdUsuario() + " no existe");
+        datos.setIdUsuario(idUsuarioSesion);
+        if (!usuarioDAO.existe(idUsuarioSesion)) {
+            throw new ErrorApi(404, "El usuario de la sesión ya no existe");
         }
+        // Integridad: la partida tiene que ser de un minijuego que exista
         if (!partidaDAO.existeMinijuego(datos.getIdMinijuego())) {
-            throw new ErrorApi(400, "El minijuego " + datos.getIdMinijuego() + " no existe");
+            throw new ErrorApi(404, "El minijuego indicado no existe");
         }
 
         LocalDate hoy = LocalDate.now();

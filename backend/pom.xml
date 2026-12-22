@@ -30,6 +30,13 @@
             <version>2.10.1</version>
         </dependency>
 
+        <!-- BCrypt: cifra las contraseñas con un hash que no se puede descifrar -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
         <!-- Driver JDBC para conectar con MySQL -->
         <dependency>
             <groupId>com.mysql</groupId>

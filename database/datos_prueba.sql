@@ -2,6 +2,8 @@
 -- MindSprint - datos_prueba.sql
 -- Ejecutar después de schema.sql
 -- Contraseña de prueba de todos los usuarios: Prueba123
+-- (password_hash es el hash BCrypt real de Prueba123)
+-- Usuario normal: ana.garcia@example.com · Administrador: admin@mindsprint.es
 -- ============================================
 
 USE mindsprint;
@@ -9,11 +11,15 @@ USE mindsprint;
 -- USUARIOS
 -- puntos_totales = suma de las puntuaciones de sus partidas
 INSERT INTO usuario (username, email, password_hash, fecha_registro, nivel_general, puntos_totales, racha_actual, ultimo_dia_jugado) VALUES
-('ana_sprint', 'ana.garcia@example.com', '$2a$10$7EqJtq98hPqEX7fNZaFWoOhi5BWX4Z3QMh6OS8vB4bZ0rC3vQ6H6a', '2026-10-20 18:02:00', 2, 8015, 7, '2026-11-11'),
-('luis_mente', 'luis.romero@example.com', '$2a$10$7EqJtq98hPqEX7fNZaFWoOhi5BWX4Z3QMh6OS8vB4bZ0rC3vQ6H6a', '2026-10-22 09:15:00', 1, 1975, 2, '2026-11-10'),
-('marta_calc', 'marta.lopez@example.com', '$2a$10$7EqJtq98hPqEX7fNZaFWoOhi5BWX4Z3QMh6OS8vB4bZ0rC3vQ6H6a', '2026-10-25 20:47:00', 1, 1888, 1, '2026-11-10'),
-('jorge_logic', 'jorge.ruiz@example.com', '$2a$10$7EqJtq98hPqEX7fNZaFWoOhi5BWX4Z3QMh6OS8vB4bZ0rC3vQ6H6a', '2026-10-28 17:30:00', 1, 1125, 2, '2026-11-13'),
-('dani_novato', 'dani.moreno@example.com', '$2a$10$7EqJtq98hPqEX7fNZaFWoOhi5BWX4Z3QMh6OS8vB4bZ0rC3vQ6H6a', '2026-11-12 19:44:00', 1, 550, 1, '2026-11-13');
+('ana_sprint', 'ana.garcia@example.com', '$2a$10$xcZahRn7dU8KBaeFYCg91eqmOY2.3WNwDuCEbHBHTHU.zP2WiDTr.', '2026-10-20 18:02:00', 2, 8015, 7, '2026-11-11'),
+('luis_mente', 'luis.romero@example.com', '$2a$10$xcZahRn7dU8KBaeFYCg91eqmOY2.3WNwDuCEbHBHTHU.zP2WiDTr.', '2026-10-22 09:15:00', 1, 1975, 2, '2026-11-10'),
+('marta_calc', 'marta.lopez@example.com', '$2a$10$xcZahRn7dU8KBaeFYCg91eqmOY2.3WNwDuCEbHBHTHU.zP2WiDTr.', '2026-10-25 20:47:00', 1, 1888, 1, '2026-11-10'),
+('jorge_logic', 'jorge.ruiz@example.com', '$2a$10$xcZahRn7dU8KBaeFYCg91eqmOY2.3WNwDuCEbHBHTHU.zP2WiDTr.', '2026-10-28 17:30:00', 1, 1125, 2, '2026-11-13'),
+('dani_novato', 'dani.moreno@example.com', '$2a$10$xcZahRn7dU8KBaeFYCg91eqmOY2.3WNwDuCEbHBHTHU.zP2WiDTr.', '2026-11-12 19:44:00', 1, 550, 1, '2026-11-13'),
+('admin_mindsprint', 'admin@mindsprint.es', '$2a$10$xcZahRn7dU8KBaeFYCg91eqmOY2.3WNwDuCEbHBHTHU.zP2WiDTr.', '2026-10-15 10:00:00', 1, 0, 0, NULL);
+
+-- El último usuario es el administrador
+UPDATE usuario SET rol = 'admin' WHERE email = 'admin@mindsprint.es';
 
 -- MINIJUEGOS (uno de cada categoría)
 INSERT INTO minijuego (nombre, categoria, descripcion, nivel_dificultad_base) VALUES

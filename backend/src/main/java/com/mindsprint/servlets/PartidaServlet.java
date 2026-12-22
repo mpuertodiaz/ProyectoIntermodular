@@ -1,10 +1,11 @@
 package com.mindsprint.servlets;
 
-import com.google.gson.JsonParseException;
 import com.mindsprint.modelo.Partida;
 import com.mindsprint.servicios.PartidaServicio;
 import com.mindsprint.util.ErrorApi;
 import com.mindsprint.util.Respuesta;
+import com.mindsprint.util.Sesion;
+import com.mindsprint.util.UsuarioSesion;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,15 +15,15 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Rutas de las partidas (la entidad principal):
+ * Rutas de las partidas (la entidad principal). Todas necesitan sesión (token).
  *
- *   GET    /api/partidas              -> lista todas (o ?usuario=1 para las de un usuario)
- *   GET    /api/partidas/{id}         -> una partida
- *   POST   /api/partidas              -> crea una partida
- *   PUT    /api/partidas/{id}         -> modifica una partida
- *   DELETE /api/partidas/{id}         -> borra una partida
+ *   GET    /api/partidas            -> usuario: sus partidas · admin: todas (o ?usuario=3)
+ *   GET    /api/partidas/{id}       -> una partida · solo la suya, o cualquiera si es admin
+ *   POST   /api/partidas            -> guarda una partida a nombre del usuario del token
+ *   PUT    /api/partidas/{id}       -> corrige una partida · solo admin
+ *   DELETE /api/partidas/{id}       -> borra una partida · solo admin
  *
- * El Servlet solo lee la petición, llama al servicio y responde.
+ * El Servlet comprueba la sesión y los permisos, lee la petición, llama al servicio y responde.
  * Las reglas de negocio están en PartidaServicio.
  */
 @WebServlet("/api/partidas/*")
@@ -33,40 +34,52 @@ public class PartidaServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         try {
+            UsuarioSesion sesion = Sesion.obligatoria(request);   // 401 si no hay token
             Integer id = leerId(request);
 
             if (id == null) {
-                // GET /api/partidas (con ?usuario=1 opcional)
+                // GET /api/partidas (con ?usuario=3 opcional)
                 Integer idUsuario = leerParametroNumero(request, "usuario");
+                if (!sesion.esAdmin()) {
+                    // Un usuario normal solo puede ver sus propias partidas
+                    if (idUsuario != null && idUsuario != sesion.getIdUsuario()) {
+                        throw new ErrorApi(403, "No tienes permiso");
+                    }
+                    idUsuario = sesion.getIdUsuario();
+                }
                 List<Partida> partidas = servicio.listar(idUsuario);
                 Respuesta.enviarJson(response, 200, partidas);
             } else {
                 // GET /api/partidas/{id}
-                Partida partida = servicio.obtener(id);
+                Partida partida = servicio.obtener(id);                       // 404
+                Sesion.propioOAdmin(sesion, partida.getIdUsuario());          // 403
                 Respuesta.enviarJson(response, 200, partida);
             }
         } catch (Exception e) {
-            gestionarError(response, e);
+            Respuesta.gestionarError(response, e);
         }
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         try {
+            UsuarioSesion sesion = Sesion.obligatoria(request);
             if (leerId(request) != null) {
                 throw new ErrorApi(400, "Para crear una partida usa POST /api/partidas, sin id");
             }
             Partida datos = Respuesta.leerJson(request, Partida.class);
-            Partida creada = servicio.crear(datos);
+            Partida creada = servicio.crear(datos, sesion.getIdUsuario());
             Respuesta.enviarJson(response, 201, creada);
         } catch (Exception e) {
-            gestionarError(response, e);
+            Respuesta.gestionarError(response, e);
         }
     }
 
     @Override
     protected void doPut(HttpServletRequest request, HttpServletResponse response) throws IOException {
         try {
+            UsuarioSesion sesion = Sesion.obligatoria(request);
+            Sesion.soloAdmin(sesion);
             Integer id = leerId(request);
             if (id == null) {
                 throw new ErrorApi(400, "Falta el id de la partida: PUT /api/partidas/{id}");
@@ -75,13 +88,15 @@ public class PartidaServlet extends HttpServlet {
             Partida modificada = servicio.modificar(id, datos);
             Respuesta.enviarJson(response, 200, modificada);
         } catch (Exception e) {
-            gestionarError(response, e);
+            Respuesta.gestionarError(response, e);
         }
     }
 
     @Override
     protected void doDelete(HttpServletRequest request, HttpServletResponse response) throws IOException {
         try {
+            UsuarioSesion sesion = Sesion.obligatoria(request);
+            Sesion.soloAdmin(sesion);
             Integer id = leerId(request);
             if (id == null) {
                 throw new ErrorApi(400, "Falta el id de la partida: DELETE /api/partidas/{id}");
@@ -89,26 +104,22 @@ public class PartidaServlet extends HttpServlet {
             servicio.borrar(id);
             Respuesta.enviarJson(response, 200, new MensajeOk("Partida " + id + " borrada"));
         } catch (Exception e) {
-            gestionarError(response, e);
+            Respuesta.gestionarError(response, e);
         }
     }
 
     // ===================== MÉTODOS DE AYUDA =====================
 
-    /**
-     * Saca el id de la URL: /api/partidas/5 -> 5
-     * Devuelve null si no hay id. Si no es un número, lanza un 400.
-     */
+    /** /api/partidas/5 -> 5 · sin id -> null · no es un número -> 400 */
     private Integer leerId(HttpServletRequest request) {
-        String ruta = request.getPathInfo();   // "/5", "/" o null
-        if (ruta == null || ruta.equals("/")) {
+        String[] trozos = Respuesta.trozosRuta(request);
+        if (trozos.length == 0) {
             return null;
         }
-        String texto = ruta.substring(1);
-        if (texto.endsWith("/")) {
-            texto = texto.substring(0, texto.length() - 1);
+        if (trozos.length > 1) {
+            throw new ErrorApi(404, "Ruta no encontrada");
         }
-        return convertirANumero(texto, "El id debe ser un número entero");
+        return Respuesta.convertirANumero(trozos[0], "El id debe ser un número entero");
     }
 
     /** Lee un parámetro de la URL (?usuario=1) como número, o null si no viene. */
@@ -117,38 +128,7 @@ public class PartidaServlet extends HttpServlet {
         if (valor == null || valor.isEmpty()) {
             return null;
         }
-        return convertirANumero(valor, "El parámetro '" + nombre + "' debe ser un número entero");
-    }
-
-    private Integer convertirANumero(String texto, String mensajeError) {
-        try {
-            int numero = Integer.parseInt(texto);
-            if (numero <= 0) {
-                throw new ErrorApi(400, mensajeError);
-            }
-            return numero;
-        } catch (NumberFormatException e) {
-            throw new ErrorApi(400, mensajeError);
-        }
-    }
-
-    /**
-     * Manejador de errores: convierte cualquier excepción en una respuesta JSON.
-     * - ErrorApi: el código y mensaje que hemos decidido nosotros (400, 404...).
-     * - JSON mal escrito: 400.
-     * - Cualquier otro error (por ejemplo de MySQL): 500 sin dar detalles,
-     *   que el detalle solo se ve en la consola del servidor.
-     */
-    private void gestionarError(HttpServletResponse response, Exception e) throws IOException {
-        if (e instanceof ErrorApi) {
-            ErrorApi error = (ErrorApi) e;
-            Respuesta.enviarError(response, error.getStatus(), error.getMessage());
-        } else if (e instanceof JsonParseException || e instanceof IllegalStateException) {
-            Respuesta.enviarError(response, 400, "El JSON enviado no es válido");
-        } else {
-            e.printStackTrace();
-            Respuesta.enviarError(response, 500, "Error interno del servidor");
-        }
+        return Respuesta.convertirANumero(valor, "El parámetro '" + nombre + "' debe ser un número entero");
     }
 
     /** Clase pequeña para responder { "mensaje": "..." } al borrar. */
