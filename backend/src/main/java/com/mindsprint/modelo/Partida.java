@@ -21,6 +21,10 @@ public class Partida {
     private String fechaPartida;
     private Boolean esRetoDiario;
 
+    // Solo se rellena en las rutas que hacen JOIN con la tabla minijuego
+    // (por ejemplo GET /api/usuarios/{id}/partidas). Si es null, Gson no lo incluye.
+    private Minijuego minijuego;
+
     // Solo se rellenan en la respuesta al crear una partida (RN-03).
     // Si están a null, Gson no los incluye en el JSON.
     private Integer rachaActual;
@@ -99,6 +103,14 @@ public class Partida {
 
     public void setEsRetoDiario(Boolean esRetoDiario) {
         this.esRetoDiario = esRetoDiario;
+    }
+
+    public Minijuego getMinijuego() {
+        return minijuego;
+    }
+
+    public void setMinijuego(Minijuego minijuego) {
+        this.minijuego = minijuego;
     }
 
     public Integer getRachaActual() {

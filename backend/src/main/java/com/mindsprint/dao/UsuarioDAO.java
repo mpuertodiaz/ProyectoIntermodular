@@ -1,5 +1,6 @@
 package com.mindsprint.dao;
 
+import com.mindsprint.modelo.Usuario;
 import com.mindsprint.util.ConexionBD;
 
 import java.sql.Connection;
@@ -7,14 +8,92 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 /**
- * Acceso a datos del usuario que necesitamos al guardar partidas:
- * puntos, nivel, racha y logros.
- * (El CRUD completo de usuarios se hará en el Sprint 3.)
+ * Acceso a datos de la tabla "usuario":
+ * registro e inicio de sesión (Sprint 3) y los puntos, la racha y los logros
+ * que se actualizan al guardar partidas (Sprint 2).
  */
 public class UsuarioDAO {
+
+    // Formato de las fechas en el JSON: 2026-11-11T18:40:00
+    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+
+    private static final String COLUMNAS =
+            "id_usuario, username, email, rol, fecha_registro, nivel_general, "
+            + "puntos_totales, racha_actual, ultimo_dia_jugado";
+
+    // ===================== REGISTRO E INICIO DE SESIÓN =====================
+
+    /** Crea un usuario nuevo con rol "usuario" y devuelve su id. */
+    public int insertar(String username, String email, String passwordHash) throws SQLException {
+        String sql = "INSERT INTO usuario (username, email, password_hash) VALUES (?, ?, ?)";
+
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, username);
+            ps.setString(2, email);
+            ps.setString(3, passwordHash);
+            ps.executeUpdate();
+
+            try (ResultSet claves = ps.getGeneratedKeys()) {
+                claves.next();
+                return claves.getInt(1);
+            }
+        }
+    }
+
+    /** Devuelve el usuario (sin la contraseña) o null si no existe. */
+    public Usuario buscarPorId(int idUsuario) throws SQLException {
+        String sql = "SELECT " + COLUMNAS + " FROM usuario WHERE id_usuario = ?";
+
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return leerUsuario(rs);
+                }
+                return null;
+            }
+        }
+    }
+
+    /**
+     * Busca un usuario por su email para el login.
+     * Es el único método que lee la contraseña cifrada, porque hace falta compararla.
+     */
+    public Usuario buscarPorEmailConPassword(String email) throws SQLException {
+        String sql = "SELECT " + COLUMNAS + ", password_hash FROM usuario WHERE email = ?";
+
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, email);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Usuario usuario = leerUsuario(rs);
+                    usuario.setPasswordHash(rs.getString("password_hash"));
+                    return usuario;
+                }
+                return null;
+            }
+        }
+    }
+
+    /** ¿Hay ya un usuario con ese email? */
+    public boolean existeEmail(String email) throws SQLException {
+        return contar("SELECT COUNT(*) FROM usuario WHERE email = ?", email) > 0;
+    }
+
+    /** ¿Hay ya un usuario con ese alias? */
+    public boolean existeUsername(String username) throws SQLException {
+        return contar("SELECT COUNT(*) FROM usuario WHERE username = ?", username) > 0;
+    }
+
+    // ===================== PARTIDAS: PUNTOS, RACHA Y LOGROS =====================
 
     /** ¿Existe el usuario? */
     public boolean existe(int idUsuario) throws SQLException {
@@ -103,5 +182,34 @@ public class UsuarioDAO {
             ps.setInt(2, idLogro);
             return ps.executeUpdate() > 0;
         }
+    }
+
+    // ===================== MÉTODOS PRIVADOS =====================
+
+    private int contar(String sql, String valor) throws SQLException {
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, valor);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        }
+    }
+
+    private Usuario leerUsuario(ResultSet rs) throws SQLException {
+        Usuario u = new Usuario();
+        u.setIdUsuario(rs.getInt("id_usuario"));
+        u.setUsername(rs.getString("username"));
+        u.setEmail(rs.getString("email"));
+        u.setRol(rs.getString("rol"));
+        u.setFechaRegistro(rs.getTimestamp("fecha_registro").toLocalDateTime().format(FORMATO_FECHA));
+        u.setNivelGeneral(rs.getInt("nivel_general"));
+        u.setPuntosTotales(rs.getInt("puntos_totales"));
+        u.setRachaActual(rs.getInt("racha_actual"));
+        if (rs.getDate("ultimo_dia_jugado") != null) {
+            u.setUltimoDiaJugado(rs.getDate("ultimo_dia_jugado").toString());
+        }
+        return u;
     }
 }

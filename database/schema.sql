@@ -14,6 +14,7 @@ CREATE TABLE usuario (
     username VARCHAR(30) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
+    rol ENUM('usuario', 'admin') NOT NULL DEFAULT 'usuario',
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP,
     nivel_general INT DEFAULT 1,
     puntos_totales INT DEFAULT 0,
